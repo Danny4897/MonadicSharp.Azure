@@ -8,7 +8,19 @@
 dotnet add package MonadicSharp.Azure.Functions
 ```
 
-**Requires**: Azure Functions v4 (isolated worker model), .NET 8.0+.
+**Package targets**: .NET 8, .NET 10 and .NET 11. **Host requirement**: Azure Functions v4 in isolated worker mode, on a hosting plan that supports your app's .NET version.
+
+## .NET 11 isolated worker sample
+
+The package is a library, not the Functions host. For a .NET 11 app, use `Azure.Functions.Sdk` 1.0.1 or later as the app project SDK and reference `Microsoft.Azure.Functions.Worker` explicitly (2.50.0 or later recommended). On Linux use Flex Consumption rather than legacy Consumption when targeting .NET 10 or 11. See Microsoft's [isolated worker guide](https://learn.microsoft.com/azure/azure-functions/dotnet-isolated-process-guide).
+
+Build the [sample](https://github.com/Danny4897/MonadicSharp.Azure/tree/v1.1.0/samples/Net11.FunctionApp) from the repository root:
+
+```bash
+dotnet build samples/Net11.FunctionApp/Net11.FunctionApp.csproj
+```
+
+Start Azure Functions Core Tools for .NET 11 from the sample directory. `GET /api/positive/7` returns HTTP 200 and `GET /api/positive/0` returns HTTP 400. The sample endpoint needs no Azure services or secrets.
 
 ## Core methods
 

@@ -53,3 +53,14 @@ features:
     link: /packages/openai
     linkText: OpenAI docs
 ---
+
+<div class="vp-doc" style="max-width: 1152px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 64px) 48px;">
+
+## What's new in v1.1.0
+
+- Adds .NET 10 and .NET 11 targets for all seven Azure packages while retaining .NET 8, and updates the core dependency to MonadicSharp 1.6.0.
+- Adds a [runnable .NET 11 isolated-worker Functions sample](https://github.com/Danny4897/MonadicSharp.Azure/tree/v1.1.0/samples/Net11.FunctionApp) that maps a successful `Result<T>` to HTTP 200 and a validation error to HTTP 400. See [SDK, hosting and local run instructions](./packages/functions#net-11-isolated-worker-sample).
+
+[GitHub release](https://github.com/Danny4897/MonadicSharp.Azure/releases/tag/v1.1.0) · [NuGet (Core)](https://www.nuget.org/packages/MonadicSharp.Azure.Core/1.1.0) · [MonadicSharp Core](https://danny4897.github.io/MonadicSharp/)
+
+</div>

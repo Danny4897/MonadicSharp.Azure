@@ -32,7 +32,7 @@ dotnet add package MonadicSharp.Azure.KeyVault
 dotnet add package MonadicSharp.Azure.OpenAI
 ```
 
-**Requires**: .NET 8.0+, MonadicSharp ≥ 1.5.
+**Package targets**: .NET 8, .NET 10 and .NET 11. **Core dependency**: [MonadicSharp](https://www.nuget.org/packages/MonadicSharp/1.6.0) 1.6.0 or later.
 
 ## Quick example — CosmosDb
 
