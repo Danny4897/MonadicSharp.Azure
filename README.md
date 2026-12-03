@@ -518,3 +518,9 @@ All packages follow the same conventions:
 ## License
 
 [MIT](LICENSE) © [Danny4897](https://github.com/Danny4897)
+
+## .NET 10, .NET 11 and Azure Functions
+
+The libraries target .NET 8, 10 and 11. The Functions package is a library, not the Functions host. A .NET 11 Functions app must use Functions 4.x in isolated worker mode, `Azure.Functions.Sdk` 1.0.1 or later as the **app's** project SDK, and an explicit `Microsoft.Azure.Functions.Worker` reference (2.50.0 or later recommended). Both .NET 10 and .NET 11 require a supported hosting plan; on Linux use Flex Consumption instead of legacy Consumption. See the [isolated worker setup guide](https://learn.microsoft.com/azure/azure-functions/dotnet-isolated-process-guide).
+
+To verify a .NET 11 app build, run `dotnet build samples/Net11.FunctionApp/Net11.FunctionApp.csproj` from the repository root. To exercise the sample locally, use Azure Functions Core Tools for .NET 11 from the sample directory and call `GET /api/positive/7` (200) or `GET /api/positive/0` (400). No Azure services or secrets are required by the endpoint.
