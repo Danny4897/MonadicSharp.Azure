@@ -3,31 +3,38 @@
 > Railway-Oriented Programming for the Azure ecosystem.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4.svg)](https://dotnet.microsoft.com/download)
+[![.NET 8, 10 and 11](https://img.shields.io/badge/.NET-8%20%7C%2010%20%7C%2011-512BD4.svg)](https://dotnet.microsoft.com/download)
 [![Build](https://github.com/Danny4897/MonadicSharp.Azure/actions/workflows/release.yml/badge.svg)](https://github.com/Danny4897/MonadicSharp.Azure/actions/workflows/release.yml)
 
 Seven focused NuGet packages that integrate [MonadicSharp](https://github.com/Danny4897/MonadicSharp) with Azure services. Every SDK call is wrapped in `Result<T>` or `Option<T>` — no scattered `try/catch`, no null checks, just composable pipelines.
 
 ---
 
+## What's new in v1.1.0
+
+- Adds .NET 10 and .NET 11 targets for all seven Azure packages while retaining .NET 8, and updates the core dependency to MonadicSharp 1.6.0.
+- Adds a [runnable .NET 11 isolated-worker Functions sample](samples/Net11.FunctionApp/) that maps a successful `Result<T>` to HTTP 200 and a validation error to HTTP 400. See [SDK, hosting and local run instructions](#net-10-net-11-and-azure-functions).
+
+[GitHub release](https://github.com/Danny4897/MonadicSharp.Azure/releases/tag/v1.1.0) · [NuGet packages](#packages)
+
 ## Packages
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| [MonadicSharp.Azure.Core](#monadicsharpazurecore) | [![GitHub release](https://img.shields.io/github/v/release/Danny4897/MonadicSharp.Azure?label=)](https://github.com/Danny4897/MonadicSharp.Azure/releases) | HTTP status mapping & RFC 9457 ProblemDetails |
-| [MonadicSharp.Azure.Functions](#monadicsharpazurefunctions) | [![GitHub release](https://img.shields.io/github/v/release/Danny4897/MonadicSharp.Azure?label=)](https://github.com/Danny4897/MonadicSharp.Azure/releases) | Azure Functions v4 Isolated Worker integration |
-| [MonadicSharp.Azure.CosmosDb](#monadicsharpazurecosmosdb) | [![GitHub release](https://img.shields.io/github/v/release/Danny4897/MonadicSharp.Azure?label=)](https://github.com/Danny4897/MonadicSharp.Azure/releases) | Cosmos DB container extensions |
-| [MonadicSharp.Azure.Messaging](#monadicsharpazuremessaging) | [![GitHub release](https://img.shields.io/github/v/release/Danny4897/MonadicSharp.Azure?label=)](https://github.com/Danny4897/MonadicSharp.Azure/releases) | Service Bus sender & receiver extensions |
-| [MonadicSharp.Azure.Storage](#monadicsharpazurestorage) | [![GitHub release](https://img.shields.io/github/v/release/Danny4897/MonadicSharp.Azure?label=)](https://github.com/Danny4897/MonadicSharp.Azure/releases) | Blob Storage upload/download extensions |
-| [MonadicSharp.Azure.KeyVault](#monadicsharpazurekeyvault) | [![GitHub release](https://img.shields.io/github/v/release/Danny4897/MonadicSharp.Azure?label=)](https://github.com/Danny4897/MonadicSharp.Azure/releases) | Key Vault secret access |
-| [MonadicSharp.Azure.OpenAI](#monadicsharpazureopenai) | [![GitHub release](https://img.shields.io/github/v/release/Danny4897/MonadicSharp.Azure?label=)](https://github.com/Danny4897/MonadicSharp.Azure/releases) | Azure OpenAI chat completions & embeddings |
+| [MonadicSharp.Azure.Core](#monadicsharpazurecore) | [1.1.0](https://www.nuget.org/packages/MonadicSharp.Azure.Core/1.1.0) | HTTP status mapping & RFC 9457 ProblemDetails |
+| [MonadicSharp.Azure.Functions](#monadicsharpazurefunctions) | [1.1.0](https://www.nuget.org/packages/MonadicSharp.Azure.Functions/1.1.0) | Azure Functions v4 Isolated Worker integration |
+| [MonadicSharp.Azure.CosmosDb](#monadicsharpazurecosmosdb) | [1.1.0](https://www.nuget.org/packages/MonadicSharp.Azure.CosmosDb/1.1.0) | Cosmos DB container extensions |
+| [MonadicSharp.Azure.Messaging](#monadicsharpazuremessaging) | [1.1.0](https://www.nuget.org/packages/MonadicSharp.Azure.Messaging/1.1.0) | Service Bus sender & receiver extensions |
+| [MonadicSharp.Azure.Storage](#monadicsharpazurestorage) | [1.1.0](https://www.nuget.org/packages/MonadicSharp.Azure.Storage/1.1.0) | Blob Storage upload/download extensions |
+| [MonadicSharp.Azure.KeyVault](#monadicsharpazurekeyvault) | [1.1.0](https://www.nuget.org/packages/MonadicSharp.Azure.KeyVault/1.1.0) | Key Vault secret access |
+| [MonadicSharp.Azure.OpenAI](#monadicsharpazureopenai) | [1.1.0](https://www.nuget.org/packages/MonadicSharp.Azure.OpenAI/1.1.0) | Azure OpenAI chat completions & embeddings |
 
 ---
 
 ## Requirements
 
-- .NET 8.0 or later
-- [MonadicSharp](https://github.com/Danny4897/MonadicSharp) v1.4.0+ (pulled in automatically)
+- Package targets: .NET 8, .NET 10 and .NET 11.
+- [MonadicSharp](https://github.com/Danny4897/MonadicSharp) v1.6.0+ (pulled in automatically)
 
 ---
 
