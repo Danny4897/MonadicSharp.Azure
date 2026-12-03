@@ -1,18 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
     <PackageId>MonadicSharp.Azure.Messaging</PackageId>
-    <PackageVersion>1.0.0</PackageVersion>
+    <PackageVersion>1.1.0</PackageVersion>
     <Authors>Danny4897</Authors>
     <Description>Azure Service Bus integration for MonadicSharp — process messages and batches as Result&lt;T&gt;, with automatic dead-letter, Partition support, and ROP-friendly pipelines.</Description>
     <PackageTags>functional-programming;result;railway-oriented-programming;azure;service-bus;messaging;error-handling</PackageTags>
-    <PackageProjectUrl>https://github.com/Danny4897/MonadicSharp</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/Danny4897/MonadicSharp.Azure</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/Danny4897/MonadicSharp</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Danny4897/MonadicSharp.Azure</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);1591</NoWarn>
